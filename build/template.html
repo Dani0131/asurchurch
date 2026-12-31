@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AS(U)R CHURCH 애즈유아처치</title>
+<meta name="description" content="있는 모습 그대로, 오세요. 주일 오전 11:30, 서울 서초구 강남대로43길 17, 3층">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap">
+<style>
+  :root {
+    --deep: #002011;      /* 로고 바탕색 */
+    --green: #35c275;     /* 강조 면, 버튼 */
+    --leaf: #00703a;      /* 흰 바탕 위 강조 글자 */
+    --mist: #eaf3ed;      /* 연한 바탕 */
+    --sub: #48594f;
+    --todo: #b3261e;
+    --serif: "Source Serif 4", "Noto Serif KR", Batang, serif;
+    --gap: clamp(20px, 5vw, 72px); --space: clamp(68px, 8vw, 116px);
+    --logo: url("@@LOGO@@");
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: #fff; color: var(--deep); font: 400 18px/1.7 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-x: clip; }
+  a { color: inherit; }
+  svg { display: block; }
+  ul, ol { list-style: none; padding: 0; }
+  h1, h2 { font-weight: 900; letter-spacing: -0.045em; line-height: 1.16; }
+  h2 { font-size: clamp(30px, 3.7vw, 52px); }
+  :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  .dark :focus-visible { outline-color: var(--green); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gap); }
+  .dark { background: var(--deep); color: #fff; }
+
+  /* 로고의 괄호: 고딕 문장 속 명조 한 단어를 품는다 */
+  .u { display: inline-flex; align-items: center; white-space: nowrap; }
+  .u svg { width: .43em; height: 1.12em; fill: currentColor; flex: none; }
+  .u em { font: 600 1em/1.1 var(--serif); letter-spacing: -0.05em; padding: 0 .04em; }
+  .u svg:first-child { margin-right: -.05em; }
+  .u.en svg:first-child { margin-right: -.13em; }
+  .u.en svg:last-child { margin-left: -.09em; }
+  h2 .u { vertical-align: -.17em; }
+  .u.en em { font-style: italic; font-weight: 500; letter-spacing: -0.02em; }
+
+  .logo { display: block; width: 118px; aspect-ratio: 1000 / 424; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+
+  /* 시안 표시 */
+  .bar { background: var(--mist); font-size: 14px; line-height: 1.5; }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 8px; }
+  .bar label { display: flex; align-items: center; gap: 8px; min-height: 28px; white-space: nowrap; cursor: pointer; }
+  .bar input { width: 18px; height: 18px; accent-color: var(--leaf); }
+  .todo { display: inline-block; padding: 3px 10px; border: 1.5px dashed var(--todo); background: #fff; color: var(--todo); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+  body:has(#marks:not(:checked)) .todo { display: none; }
+  .slot { display: grid; place-items: center; padding: 14px; border-radius: 14px; background: #cfe3d6; text-align: center; }
+
+  /* 상단 */
+  header { position: sticky; top: 0; z-index: 5; background: #fff; }
+  header .wrap { display: flex; align-items: center; gap: 34px; min-height: 76px; }
+  header .home { margin-right: auto; }
+  .links { display: flex; gap: 34px; }
+  .links a { padding: 10px 0; font-size: 17px; font-weight: 700; text-decoration: none; }
+  .links a:hover { color: var(--leaf); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 28px; border: 2px solid currentColor; border-radius: 10px; font-size: 17px; font-weight: 800; line-height: 1.3; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+  .btn:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
+  .btn.fill { background: var(--green); border-color: var(--green); color: var(--deep); }
+  .btn.fill:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
+  .dark .btn:hover { background: #fff; border-color: #fff; color: var(--deep); }
+  header .btn { min-height: 46px; padding: 6px 20px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .more { display: none; }
+
+  /* 1 첫 화면 */
+  .hero { position: relative; overflow: hidden; }
+  .hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #2b6a49; stroke-width: 1.3; opacity: .62; }
+  .hero > svg .big { stroke-width: 4; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 58% at 50% 48%, rgb(0 32 17 / .86), rgb(0 32 17 / .15)); }
+  .hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(790px, calc(100svh - 118px)); padding-block: 64px 84px; text-align: center; }
+  h1 { font-size: clamp(42px, 6.4vw, 92px); line-height: 1.1; letter-spacing: -0.055em; }
+  h1 span { display: block; }
+  h1 .u { display: inline-flex; vertical-align: middle; }
+  .hero .row { margin-top: clamp(30px, 3vw, 44px); }
+  .hero .row { justify-content: center; }
+  .hero .todo { margin-top: 24px; }
+
+  /* 2 예배 시간 */
+  .time { background: var(--green); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5vw), 0 100%); }
+  .time .wrap { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; padding-block: clamp(56px, 6vw, 88px) clamp(80px, 11vw, 160px); }
+  .time h2 { font-size: clamp(30px, 3.4vw, 48px); }
+  .time p { margin: 18px 0 24px; font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; }
+  .clock { font-size: clamp(90px, 10.5vw, 150px); line-height: 1; }
+  .clock em { font-variant-numeric: lining-nums; }
+  .time .todo { margin-top: 20px; }
+
+  /* 3 환영 */
+  .welcome { padding-block: var(--space); }
+  .welcome .wrap { display: grid; grid-template-columns: 6fr 6fr; gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+  .welcome h2 .u { color: var(--leaf); }
+  .welcome p { margin: 28px 0 32px; max-width: 32em; font-size: clamp(18px, 1.6vw, 21px); color: var(--sub); }
+  .welcome .todo { margin-top: 18px; }
+  .photos { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 38px); }
+  .photos .slot:nth-child(1) { grid-area: 1 / 1 / 9 / 8; }
+  .photos .slot:nth-child(2) { grid-area: 3 / 7 / 13 / 13; background: #a9d2b9; outline: 10px solid #fff; }
+  .photos .slot:nth-child(3) { grid-area: 8 / 2 / 13 / 7; background: #dcebe1; outline: 10px solid #fff; }
+
+  /* 4 네 걸음 */
+  .steps { padding-block: calc(var(--space) + 4.5vw) var(--space); clip-path: polygon(0 4.5vw, 100% 0, 100% 100%, 0 100%); }
+  .steps .lead { margin-top: 20px; max-width: 34em; color: #bcd0c4; font-size: clamp(18px, 1.6vw, 21px); }
+  .steps ol { margin-top: clamp(36px, 5vw, 68px); }
+  .steps li { display: grid; grid-template-columns: 90px 1.35fr 1fr; gap: 8px 24px; align-items: center; padding: clamp(18px, 2vw, 28px) 0; border-top: 1px solid #2d5541; }
+  .steps li:last-child { border-bottom: 1px solid #2d5541; }
+  .steps li > small { font-size: 18px; font-weight: 800; color: var(--green); }
+  .steps li b { display: flex; align-items: center; gap: .22em; font-size: clamp(30px, 3.6vw, 50px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.15; }
+  .steps li b .u { color: var(--green); }
+  .steps li > span { font-size: clamp(21px, 2vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+  .steps .end { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; }
+  .steps .todo { margin-top: 20px; }
+
+  /* 5 붙드는 것 */
+  .hold { padding-block: var(--space); }
+  .hold h2 .u { color: var(--leaf); }
+  .hold ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(36px, 4vw, 60px); }
+  .hold li { padding-top: 22px; border-top: 6px solid var(--green); }
+  .hold li b { display: block; font-size: clamp(25px, 2.3vw, 32px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.3; }
+  .hold li span { display: block; margin-top: 8px; font-size: clamp(18px, 1.5vw, 20px); color: var(--sub); }
+
+  /* 6 말씀 */
+  .word { padding-block: var(--space); background: var(--mist); }
+  .word .top { display: grid; grid-template-columns: 5fr 7fr; gap: 36px clamp(32px, 5vw, 80px); align-items: center; }
+  .word .top p { margin: 20px 0 0; font-size: clamp(18px, 1.6vw, 21px); color: var(--sub); }
+  .video { aspect-ratio: 16 / 9; background: var(--deep); }
+  .pastor { display: grid; grid-template-columns: 7fr 5fr; gap: 36px clamp(32px, 5vw, 80px); align-items: center; }
+  .pastor .slot { aspect-ratio: 4 / 3; }
+  .pastor h2 { font-size: clamp(30px, 3.4vw, 48px); }
+  .pastor h2 small { display: block; margin-bottom: 6px; font-size: .42em; font-weight: 800; letter-spacing: -0.02em; color: var(--leaf); }
+  .pastor ul { margin: 22px 0; color: var(--sub); }
+
+  /* 7 오시는 길 */
+  .way { position: relative; overflow: hidden; }
+  .way .map { -webkit-mask: linear-gradient(90deg, transparent, #000 28%); mask: linear-gradient(90deg, transparent, #000 28%); position: absolute; left: 40%; top: 0; width: 60%; height: 100%; fill: none; stroke: #7cc59c; stroke-width: 1.6; }
+  .way .map .big { stroke: var(--leaf); stroke-width: 5; }
+  .way .pin { position: absolute; left: 70%; top: 50%; display: grid; place-items: center; width: 132px; height: 92px; border-radius: 14px; background: var(--deep); color: #fff; transform: translate(-50%, -50%); }
+  .way .pin .logo { width: 96px; }
+  .way .wrap { position: relative; display: flex; align-items: center; min-height: 720px; }
+  .card { width: min(540px, 44%); }
+  .card h2 { font-size: clamp(28px, 2.8vw, 40px); }
+  .card address { margin: 20px 0 24px; font-style: normal; font-size: clamp(18px, 1.5vw, 20px); font-weight: 600; line-height: 1.6; }
+  .card .todo { margin-top: 14px; margin-right: 6px; }
+  .osm { position: absolute; right: 10px; bottom: 8px; padding: 2px 8px; background: #fff; font-size: 13px; }
+
+  footer { padding-block: 56px; font-size: 16px; color: #bcd0c4; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px 64px; }
+  footer .logo { width: 170px; margin-bottom: 22px; color: #fff; }
+  footer strong { display: block; color: #fff; font-size: 19px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px; margin-inline: -10px; align-items: center; color: #fff; font-weight: 700; }
+  footer nav a { display: grid; place-items: center; min-width: 48px; height: 48px; text-decoration: none; transition: opacity .2s; }
+  footer nav a:hover { opacity: .7; }
+  footer nav a.text { padding-inline: 10px; }
+  footer nav svg { width: 28px; height: 28px; fill: currentColor; }
+
+  @media (max-width: 900px) {
+    body { font-size: 17px; }
+    .links { display: none; }
+    header .wrap { gap: 10px; min-height: 68px; }
+    header .logo { width: 98px; }
+    header .btn { padding: 6px 15px; font-size: 15px; }
+    .more { display: block; }
+    .more summary { display: grid; place-items: center; min-width: 48px; min-height: 46px; font-size: 16px; font-weight: 800; cursor: pointer; list-style: none; }
+    .more summary::-webkit-details-marker { display: none; }
+    .more nav { position: absolute; inset: 100% 0 auto; padding: 8px var(--gap) 20px; background: #fff; }
+    .more nav a { display: block; padding: 14px 0; font-size: 22px; font-weight: 800; text-decoration: none; }
+    h1 { font-size: clamp(38px, 11.4vw, 76px); }
+    .hero .wrap { min-height: min(680px, calc(100svh - 112px)); }
+    .time .wrap, .welcome .wrap, .word .top, .pastor { grid-template-columns: 1fr; }
+    .clock { grid-row: 1; font-size: clamp(68px, 21vw, 150px); }
+    .photos { grid-template-rows: repeat(12, 27px); }
+    .steps li { grid-template-columns: 40px 1fr; }
+    .steps li > span { grid-column: 2; }
+    .hold ul { grid-template-columns: 1fr; }
+    .way .map { left: 0; width: 100%; height: 380px; -webkit-mask: none; mask: none; }
+    .way .wrap { display: block; min-height: 0; padding: 330px 0 0; }
+    .way .pin { left: 50%; top: 165px; }
+    .card { position: relative; width: 100%; background: #fff; padding: 36px var(--gap) 64px; }
+    .osm { top: 8px; bottom: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="l" viewBox="925 299 113 296"><path d="M1034 299C965 338 925 402 925 492C925 535 940 572 962 595L969 587C955 575 951 545 951 517C951 440 985 345 1038 309Z"/></symbol>
+  <symbol id="r" viewBox="1211 299 113 296"><path d="M1287 299C1310 322 1324 360 1324 402C1324 494 1284 554 1215 595L1211 585C1264 549 1298 454 1298 377C1298 349 1294 319 1280 307Z"/></symbol>
+  <symbol id="roads" viewBox="0 0 1600 900"><path d="@@MINOR@@"/><path class="big" d="@@MAJOR@@"/></symbol>
+</svg>
+
+<div class="bar"><div class="wrap"><span>홈 화면 시안 2</span><label><input type="checkbox" id="marks" checked>준비할 내용 표시</label></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="AS(U)R CHURCH 홈"><span class="logo"></span></a>
+    <nav class="links" aria-label="주 메뉴"><a href="#story">교회소개</a><a href="#word">예배와 말씀</a><a href="#way">오시는 길</a></nav>
+    <a class="btn fill" href="#welcome">처음 오신 분</a>
+    <details class="more"><summary>메뉴</summary><nav aria-label="모바일 메뉴"><a href="#story">교회소개</a><a href="#word">예배와 말씀</a><a href="#way">오시는 길</a></nav></details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero dark">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="@@MINOR@@"/><path class="big" d="@@MAJOR@@"/></svg>
+  <div class="wrap">
+    <h1><span>있는 모습</span><span>@@L@@<em>그대로</em>@@R@@ 오세요.</span></h1>
+    <div class="row"><a class="btn fill" href="#welcome">처음 오신 분</a><a class="btn" href="#word">설교 보기</a></div>
+    <span class="todo">예배 사진이나 영상이 오면 배경에 넣습니다</span>
+  </div>
+</section>
+
+<section class="time">
+  <div class="wrap">
+    <div>
+      <h2>이번 주일,<br>함께 예배해요.</h2>
+      <p>주일 오전 11시 30분</p>
+      <a class="btn" href="#way">오시는 길</a>
+    </div>
+    <div class="clock" aria-hidden="true">@@LE@@<em>11:30</em>@@R@@</div>
+  </div>
+</section>
+
+<section class="welcome" id="welcome">
+  <div class="wrap">
+    <div>
+      <h2>지친 마음으로 오셔도 @@L@@<em>괜찮습니다</em>@@R@@</h2>
+      <p>신앙이 처음이어도 괜찮습니다. 세상의 기준이나 조건이 아니라, 예수 그리스도의 사랑으로 맞이하겠습니다.</p>
+      <a class="btn fill" href="https://www.instagram.com/lighthouse_seocho_asurchurch/" target="_blank" rel="noopener">궁금한 점 물어보기</a>
+      <div><span class="todo">문의 연락처 필요. 지금은 인스타그램으로 연결됩니다</span></div>
+    </div>
+    <div class="photos"><div class="slot"><span class="todo">예배 사진</span></div><div class="slot"><span class="todo">교제 사진</span></div><div class="slot"><span class="todo">환영 사진</span></div></div>
+  </div>
+</section>
+
+<section class="word" id="word">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>말씀부터<br>들어 보세요.</h2><p>방문이 아직 부담스럽다면 최근 설교로 먼저 만나요.</p></div>
+      <div class="video slot"><span class="todo">유튜브 채널 주소 필요. 최근 설교 영상 자리입니다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <h2>교회 소식</h2>
+    <ul>
+      <li><div class="photo"><img src="images/hands.jpg" alt=""></div><div><small>기도회</small><h3>Align 기도회</h3><p>매월 첫째 주 금요일 저녁 8시에 모여 함께 기도합니다.</p></div></li>
+    </ul>
+    <span class="todo">새 공지와 블로그 최근 글이 이 아래에 이어집니다</span>
+  </div>
+</section>
+
+<section class="steps brief dark" id="story">
+  <div class="wrap">
+    <h2>이름에 담긴 네 걸음</h2>
+    <p class="lead">우리를 있는 그대로 받아 주신 하나님의 사랑을 기억하며, 그 사랑을 삶으로 이어 갑니다.</p>
+    <ol>
+      <li><small>01</small><b>As @@LE@@<em>you</em>@@R@@ are</b><span>구원의 초청</span></li>
+      <li><small>02</small><b>As @@LE@@<em>I</em>@@R@@ am</b><span>구원의 확신</span></li>
+      <li><small>03</small><b>As @@LE@@<em>we</em>@@R@@ are</b><span>제자 훈련</span></li>
+      <li><small>04</small><b>As @@LE@@<em>you</em>@@R@@ are</b><span>복음 전파</span></li>
+    </ol>
+    <p class="end">그리고 다시, 누군가를 향한 초청으로 이어집니다.</p>
+    <span class="todo">걸음마다 두세 문장의 설명 필요</span>
+  </div>
+</section>
+
+<section class="hold">
+  <div class="wrap">
+    <h2>우리가 @@L@@<em>붙드는</em>@@R@@ 것</h2>
+    <ul>
+      <li><b>말씀</b><span>성경 본문에 충실한 강해를 듣습니다.</span></li>
+      <li><b>은혜</b><span>성찬으로 십자가의 은혜를 기념합니다.</span></li>
+      <li><b>삶</b><span>삶의 현장에서 믿음을 살아내도록 돕습니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="shepherd">
+  <div class="wrap">
+    <div class="pastor">
+      <div class="slot"><span class="todo">담임목사 사진 필요</span></div>
+      <div>
+        <h2><small>담임목사</small>이진우</h2>
+        <ul><li>Word of Life Bible Institute in Florida</li><li>Liberty University (B.A.)</li><li>총신대학교 신학대학원 (M.Div.)</li></ul>
+        <span class="todo">인사말 필요 (두세 문장)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="way">
+  <svg class="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><path d="@@MINOR@@"/><path class="big" d="@@MAJOR@@"/></g></svg>
+  <div class="pin"><span class="logo"></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h2>한 사람 한 사람을 귀하게 맞이하겠습니다.</h2>
+      <address>서울 서초구 강남대로43길 17, 3층<br>주일 오전 11:30</address>
+      <div class="row"><a class="btn fill" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EA%B0%95%EB%82%A8%EB%8C%80%EB%A1%9C43%EA%B8%B8%2017" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EA%B0%95%EB%82%A8%EB%8C%80%EB%A1%9C43%EA%B8%B8%2017" target="_blank" rel="noopener">카카오맵</a></div>
+      <span class="todo">가까운 역과 출구, 주차 안내 필요</span>
+      <span class="todo">지도 속 로고는 대략적인 위치입니다</span>
+    </div>
+  </div>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">지도 © OpenStreetMap 기여자</a>
+</section>
+
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div><span class="logo" role="img" aria-label="AS(U)R CHURCH"></span><strong>애즈유아처치</strong>라이트하우스 서초<br>대한예수교장로회 합동 동서울노회<br>서울 서초구 강남대로43길 17, 3층</div>
+    <nav aria-label="채널"><a href="https://www.instagram.com/lighthouse_seocho_asurchurch/" target="_blank" rel="noopener">인스타그램</a><span>유튜브 <span class="todo">주소 필요</span></span></nav>
+  </div>
+</footer>
+
+<script>document.querySelectorAll(".more a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));</script>
+</body>
+</html>
