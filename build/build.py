@@ -463,14 +463,14 @@ page('index.html', 'AS(U)R CHURCH 애즈유아처치', '있는 모습 그대로,
 # ── 교회소개 ──
 sign = [inline(x) for x in (PASTOR.get('sign') or '').strip().split('\n') if x.strip()]
 SIGN = '<br>'.join(sign[:-1] + [f'<strong>{sign[-1]}</strong>']) if sign else ''
-# 네 걸음: 브랜딩 파일(ASUR CHURCH BRANDING_PPT.pdf) 15~18쪽의 글, 배경, 영문 제목을 그대로 옮겼습니다.
+# 네 걸음: 브랜딩 파일(ASUR CHURCH BRANDING_PPT.pdf) 15~18쪽의 글, 배경, 영문 제목입니다. 말투만 '~합니다'로 바꿨습니다.
 STEPS = [
-    [('구원의 초청', ['우리를 있는 그대로 받아주신 사랑(은혜)으로 비롯된 구원의 초청은,\n복음을 단순히 "좋은 소식"으로 정의하는 데 그치지 않고,\n복음(전적인 은혜)의 능력과 의미를 우리 삶에 연결하여 구체적으로 이해한다.'])],
-    [('구원의 확신 사역', ['개인의 신앙과 교회 공동체의 삶에서 매우 중요한 주제로서,\n자신이 예수 그리스도를 통하여 구원받았다는 사실을 확신하도록 돕고,\n하나님과의 온전한 관계에서 오는 평안과 기쁨을 경험하며,\n성도로서의 삶을 풍성하게 만든다.'])],
-    [('제자 훈련 사역', ['예수 그리스도의 제자가 되는 것과 더불어 다른 사람을 세우는 과정을 체계적으로 돕고,\n단순히 신앙 지식을 가르치는 데 그치지 않고, 삶의 변화와 실천을 목표로 한다.',
-                  '설명 : "그리스도를 따르는 삶을 배우고, 다른 사람에게 본을 보이며, 삶으로 그리스도를 닮아가도록 돕는 과정"이다.\n이는 예수를 믿고 구원받는 것에 머물지 않고, 신앙과 행동의 전인격적인 성숙을 의미한다.']),
-     ('공동체 훈련 사역', ['예수 그리스도 안에서 하나의 융합된 공동체로서 서로 사랑하고,\n격려하여 믿음의 성장을 돕고, 복음 전파를 위해 준비한다.'])],
-    [('복음전파 사역', ['공동체 안에서 훈련된 성도는,\n우리를 있는 그대로 받아 주셨던 하나님의 사랑(은혜)을\n말(복음의 핵심)과 행동(헌신,섬김)으로 있는 그대로 전한다.'])],
+    [('구원의 초청', ['우리를 있는 그대로 받아주신 사랑(은혜)으로 비롯된 구원의 초청은,\n복음을 단순히 "좋은 소식"으로 정의하는 데 그치지 않고,\n복음(전적인 은혜)의 능력과 의미를 우리 삶에 연결하여 구체적으로 이해합니다.'])],
+    [('구원의 확신 사역', ['개인의 신앙과 교회 공동체의 삶에서 매우 중요한 주제로서,\n자신이 예수 그리스도를 통하여 구원받았다는 사실을 확신하도록 돕고,\n하나님과의 온전한 관계에서 오는 평안과 기쁨을 경험하며,\n성도로서의 삶을 풍성하게 만듭니다.'])],
+    [('제자 훈련 사역', ['예수 그리스도의 제자가 되는 것과 더불어 다른 사람을 세우는 과정을 체계적으로 돕고,\n단순히 신앙 지식을 가르치는 데 그치지 않고, 삶의 변화와 실천을 목표로 합니다.',
+                  '설명 : "그리스도를 따르는 삶을 배우고, 다른 사람에게 본을 보이며, 삶으로 그리스도를 닮아가도록 돕는 과정"입니다.\n이는 예수를 믿고 구원받는 것에 머물지 않고, 신앙과 행동의 전인격적인 성숙을 의미합니다.']),
+     ('공동체 훈련 사역', ['예수 그리스도 안에서 하나의 융합된 공동체로서 서로 사랑하고,\n격려하여 믿음의 성장을 돕고, 복음 전파를 위해 준비합니다.'])],
+    [('복음전파 사역', ['공동체 안에서 훈련된 성도는,\n우리를 있는 그대로 받아 주셨던 하나님의 사랑(은혜)을\n말(복음의 핵심)과 행동(헌신,섬김)으로 있는 그대로 전합니다.'])],
 ]
 def step(i, parts):
     a = json.loads(rd('steps.json'))[str(i)]
@@ -478,18 +478,18 @@ def step(i, parts):
     title = f'<svg viewBox="-2 0 {a["width"] + 4} 90" style="width:{(a["width"] + 4) / 90:.3f}em" role="img" aria-label="{a["text"]}">{art}</svg>'
     text = ''.join(f'<h4>{h}</h4>' + ''.join(f'<p{" class=note" if n else ""}>{esc(p, quote=False).replace(chr(10), "<br> ")}</p>' for n, p in enumerate(ps)) for h, ps in parts)
     return f'<li style="background-image:url(images/step-{i}.svg)"><small>{i}</small><h3>{title}</h3>{text}</li>\n'
-# 네 걸음 아래: 같은 파일 22쪽 '존귀한 자의 라이프 서클'. (번호, 걸음, 이름, 가로, 세로) 자리는 원본 좌표
+# 네 걸음 아래: 같은 파일 22쪽 '존귀한 자의 라이프 서클'. (번호, 걸음, 이름, 가로, 세로) 자리는 원본 좌표. 원본의 3번과 4번은 네 걸음에 맞춰 하나로 묶었습니다
 ART = json.loads(rd('circle.json'))
 def outline(n, size):
     a = json.loads(rd('steps.json'))[str(n)]
     return f'<svg class="as" viewBox="-2 0 {a["width"] + 4} 90" style="--w:{(a["width"] + 4) / 90:.3f}" role="img" aria-label="{a["text"]}">' + ''.join(f'<path transform="matrix(83,0,0,-83,{x},68)" d="{d}"/>' for x, d in a['glyphs']) + '</svg>'
-RING = [(1, 1, '구원의 초청', 416, 232), (2, 2, '구원의 확신 사역', 130, 435), (3, 3, '제자 훈련 사역', 343, 533), (4, 3, '공동체 훈련 사역', 604, 434), (5, 4, '복음전파 사역', 731, 207)]
+RING = [(1, 1, '구원의 초청', 416, 232), (2, 2, '구원의 확신 사역', 130, 435), (3, 3, '제자 훈련 사역<br>공동체 훈련 사역', 455, 458), (4, 4, '복음전파 사역', 731, 207)]
 ring = ''.join(f'<li style="--x:{x};--y:{y - 75}"><svg class="no" viewBox="-1 -19 14 21" role="img" aria-label="{n}"><path transform="scale(24,-24)" d="{ART["digits"][str(n)]}"/></svg>{outline(k, 24)}<span>{name}</span></li>\n' for n, k, name, x, y in RING)
-spots = ''.join(f'<text x="{x}" y="{y}">{n}</text>' for n, x, y in ((1, 440, 262), (2, 128, 470), (3, 352, 604), (4, 660, 520), (5, 790, 236)))
+spots = ''.join(f'<text x="{x}" y="{y}">{n}</text>' for n, x, y in ((1, 440, 262), (2, 128, 470), (3, 494, 587), (4, 790, 236)))
 CIRCLE = f'''<section class="circle" id="life"><div class="stage">
   <h2>존귀한 자의<br> 라이프 서클</h2>
   <p class="eng" role="img" aria-label="THE LIFE CIRCLE of the noble"><b>THE LIFE CIRCLE</b><svg viewBox="-3 -36 182 52" aria-hidden="true">{''.join(f'<path transform="matrix(44,0,0,-44,{x},0)" d="{d}"/>' for x, d in ART['noble'])}</svg></p>
-  <svg class="ring" viewBox="0 75 1024 600" aria-hidden="true">{ART['lines']}<g>{ART['logo']}</g><g class="spots">{''.join(f'<circle cx="{x}" cy="{y}" r="9"/>' for x, y in ((425, 210.3), (91.6, 454.5), (348, 633.9), (683.4, 542.7), (826.3, 193)))}{spots}</g></svg>
+  <svg class="ring" viewBox="0 75 1024 600" aria-hidden="true">{ART['lines']}<g>{ART['logo']}</g><g class="spots">{''.join(f'<circle cx="{x}" cy="{y}" r="9"/>' for x, y in ((425, 210.3), (91.6, 454.5), (489.7, 612.7), (826.3, 193)))}{spots}</g></svg>
   <ol>
 {ring}  </ol>
 </div></section>'''
@@ -549,7 +549,7 @@ page('about.html', '교회소개 | AS(U)R CHURCH 애즈유아처치', '하나님
   </ul>
 </div></section>
 
-<section class="sec dark creed"><div class="wrap two">
+<section class="sec dark creed" id="creed"><div class="wrap two">
   <h2><small>라이트하우스무브먼트</small>공동체고백</h2>
   <div class="lyric">
 {CREED}
